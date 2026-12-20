@@ -15,7 +15,7 @@
    - Обнаружено несоответствие порта `bot_vpn_core:20171` (v2rayA слушает порт 20170). В `proxy_routing.py` внедрена авто-нормализация портов (`20171` -> `20170`) и опечаток (`mimoho` -> `mihomo`) (PR #7).
    - В `bot.py` добавлена функция `ensure_active_proxy_or_failover()`, устраняющая «ловушку мертвого шлюза»: бот при старте сам проверяет доступность шлюзов и бесшовно активирует рабочий резерв.
 4. **Рестарт через Unix Socket**: в `bot.py` вызов `os.system("docker restart ...")` заменен на асинхронный вызов Docker Engine API к `/var/run/docker.sock` через `aiohttp.UnixConnector`, что ликвидировало ошибку `sh: 1: docker: not found`.
-5. **GitOps Auto-pulling**: в GitHub Secrets обновлен `PORTAINER_WEBHOOK_URL` на боевой адрес `https://portainer.bro525.ru/api/stacks/webhooks/d82f564a-1b3e-4c76-a9dc-d486e28f3898`. Теперь при merge в `main` образ собирается в GHCR и автоматически за 3 секунды перекачивается в Portainer (`pull_policy: always`).
+5. **GitOps Auto-pulling**: в GitHub Secrets обновлен `PORTAINER_WEBHOOK_URL` на боевой адрес `https://portainer.bro525.ru/api/stacks/webhooks/<PORTAINER_WEBHOOK_TOKEN>`. Теперь при merge в `main` образ собирается в GHCR и автоматически за 3 секунды перекачивается в Portainer (`pull_policy: always`).
 6. **Верификация в проде**: контейнер `vision_bot` переведен в статус `Up (healthy)`, подтвержден доступ к OpenRouter API (`200 OK`), бот `@img2prompt_25_bot` успешно запущен и ведет polling.
 
 ---
@@ -46,7 +46,7 @@
    - `proxy_routing.py`: авто-нормализация `bot_vpn_core:20171` -> `20170` и `mimoho` -> `mihomo`.
    - `tests/test_proxy_routing.py`: тесты нормализации.
 4. **Конфигурация GitHub Secrets**:
-   - `PORTAINER_WEBHOOK_URL` переведен на домен `https://portainer.bro525.ru/api/stacks/webhooks/d82f564a-1b3e-4c76-a9dc-d486e28f3898`.
+   - `PORTAINER_WEBHOOK_URL` переведен на домен `https://portainer.bro525.ru/api/stacks/webhooks/<PORTAINER_WEBHOOK_TOKEN>`.
 
 ---
 

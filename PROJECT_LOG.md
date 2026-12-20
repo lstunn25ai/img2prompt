@@ -44,7 +44,7 @@
 2. **Автоматический Failover прокси:** В `bot.py` реализована функция `ensure_active_proxy_or_failover()`, проверяющая доступность шлюзов при старте.
 3. **Авто-нормализация портов и опечаток:** В `proxy_routing.py` функция `normalize_proxy_url()` теперь автоматически исправляет опечатку `mimoho` -> `mihomo` и порт `bot_vpn_core:20171` -> `bot_vpn_core:20170`.
 4. **Рестарт через Unix Socket:** В `bot.py` добавлен `restart_docker_container()` через `aiohttp.UnixConnector` к `/var/run/docker.sock` (Docker Engine API `/v1.41/containers/{name}/restart`) без использования утилиты `docker`.
-5. **GitOps Auto-pulling:** В GitHub Secrets обновлён `PORTAINER_WEBHOOK_URL` на `https://portainer.bro525.ru/api/stacks/webhooks/d82f564a-1b3e-4c76-a9dc-d486e28f3898`.
+5. **GitOps Auto-pulling:** В GitHub Secrets обновлён `PORTAINER_WEBHOOK_URL` на `https://portainer.bro525.ru/api/stacks/webhooks/<PORTAINER_WEBHOOK_TOKEN>`.
 6. Сформированы и успешно протестированы PR #6 и PR #7, слиты в `main`.
 
 ### 2.3. Результат
@@ -88,7 +88,7 @@ curl -x http://127.0.0.1:7890 https://openrouter.ai/api/v1/models -I
 curl -x http://127.0.0.1:20170 https://openrouter.ai/api/v1/models -I
 
 # 4. Принудительный триггер вебхука авто-деплоя Portainer:
-Invoke-RestMethod -Uri "https://portainer.bro525.ru/api/stacks/webhooks/d82f564a-1b3e-4c76-a9dc-d486e28f3898" -Method Post
+Invoke-RestMethod -Uri "https://portainer.bro525.ru/api/stacks/webhooks/<PORTAINER_WEBHOOK_TOKEN>" -Method Post
 ```
 
 ### 3.3. Архитектура и поток работы (Как теперь работает)
